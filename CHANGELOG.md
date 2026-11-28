@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-11-28
+
 ### Changed
 
 - Remember the stream address of a `live` or `page` channel for up to 10 minutes, so tuning back to it starts faster.
