@@ -130,6 +130,7 @@ const channels = [
     return [Number(h) * 60 + Number(m), title];
   });
   if (slots.some(([minute], i) => i > 0 && minute <= slots[i - 1][0])) fail(`guide day of ${channel.name} is not in order`);
+  if (channel.mark.length > 7 || channel.sub.length > 6) fail(`logo of ${channel.name} is too long for a phone: keep it to 7 letters over 6`);
   return { ...channel, slots };
 });
 
