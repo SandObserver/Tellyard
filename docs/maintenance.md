@@ -20,4 +20,4 @@ Back up `config/channels.toml`. Everything in `./data` is rebuilt when missing.
 
 1. In Plex, open **Settings > Live TV & DVR**, open the Tellyard DVR and delete it.
 2. Stop and remove the container: `docker compose down`.
-3. Delete the `config` and `data` folders.
+3. Delete the `config` and `data` folders. With a Docker volume for the data, run `docker compose down -v` in step 2 instead.

@@ -13,3 +13,7 @@
 ## After changing channels
 
 Jellyfin keeps its downloaded copy of the guide for up to an hour. After adding or removing a channel, run the **Refresh Guide** task under **Scheduled Tasks** in the admin dashboard. If the guide still shows the old channels, run it again an hour later.
+
+## Empty guide
+
+If one guide provider has an address Jellyfin cannot download, Jellyfin shows no guide for any channel, also when another provider works. Delete the wrong provider under **TV Guide Data Providers**, then run **Refresh Guide**.

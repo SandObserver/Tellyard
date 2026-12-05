@@ -237,7 +237,7 @@ const install = {
     plex: {
       label: 'Plex',
       html:
-        row('tuner', 'Add the tuner in Plex', `Open <b>Settings › Live TV &amp; DVR › Set up Plex DVR</b> and enter your server's address with port 5004, such as ${address}.`) +
+        row('tuner', 'Add the tuner in Plex', `Open <b>Settings › Live TV &amp; DVR › Set Up Plex Tuner</b> and enter your server's address with port 5004, such as ${address}.`) +
         row('guide', 'Use the guide from Tellyard', `Choose the XMLTV option and enter ${guideUrl}.`) +
         row('phone', 'Watch on iPhone, iPad or Apple TV', 'Turn on <b>Force Direct Play</b> in the Plex app.'),
     },
