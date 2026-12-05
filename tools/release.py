@@ -82,7 +82,9 @@ def sections(body: str) -> dict[str, list[str]]:
         if line.startswith("### "):
             current = line[4:].strip()
             found.setdefault(current, [])
-        elif line.strip() and current:
+        elif line.strip():
+            if not current:
+                raise ValueError(f"Unreleased has a line outside a ### section: {line.strip()!r}")
             found[current].append(line)
     return found
 
@@ -94,6 +96,9 @@ def date_changelog(text: str, version: str, day: str, note: str | None) -> str:
         found.setdefault("Changed", []).append(f"- {note}")
     if not found:
         raise ValueError("nothing to release: Unreleased is empty and there is no note")
+    empty = [name for name, lines in found.items() if not lines]
+    if empty:
+        raise ValueError(f"Unreleased has an empty section: {', '.join(empty)}")
     names = [name for name in SECTION_ORDER if name in found] + [name for name in found if name not in SECTION_ORDER]
     body = "\n\n".join(f"### {name}\n\n" + "\n".join(found[name]) for name in names)
     return f"{text[:start]}\n## [{display(version)}] - {day}\n\n{body}\n\n{text[end:].lstrip(chr(10))}"
