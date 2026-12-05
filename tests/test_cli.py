@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from tellyard import channels, check, cli, health
+from tellyard import channels, check, cli, health, resolve
 from tellyard.check import Result
 from tellyard.guide import Guide, parse_time
 from tellyard.server import App
@@ -166,13 +166,16 @@ def test_check_shows_retries_only_at_debug(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], level: str, shown: bool
 ) -> None:
     def fake_check(chosen: list[object], resolver: object, measure: object, minimum: object) -> list[Result]:
-        logging.getLogger("tellyard.resolve").info("playlist request failed, retrying")
+        resolve.retry_log.info("playlist request failed, retrying")
+        logging.getLogger("tellyard.resolve").info("no live stream matches, using the live page")
         return [Result(channel, 1080, None) for channel in chosen]  # type: ignore[arg-type]
 
     monkeypatch.setattr(check, "check", fake_check)
     monkeypatch.setenv("LOG_LEVEL", level)
     assert cli.main(["check", "201"]) == 0
-    assert ("retrying" in capsys.readouterr().err) is shown
+    err = capsys.readouterr().err
+    assert ("retrying" in err) is shown
+    assert "no live stream matches" in err
 
 
 def test_check_command_fails_on_a_bad_channel(monkeypatch: pytest.MonkeyPatch) -> None:
