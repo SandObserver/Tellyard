@@ -41,11 +41,12 @@ Set `LOG_LEVEL=debug` to see every request Plex makes. `docker exec tellyard tel
 | `guide source has no current listings` | The source has no shows for the listed `ids` right now. Check each `id` against the `<channel id="...">` lines in the file. |
 | `HEARTBEAT_URL call failed` | The monitor did not answer. Check the address in `HEARTBEAT_URL`. |
 
-## In Plex
+## In Plex and Jellyfin
 
 | Problem | What to do |
 | --- | --- |
 | Plex does not find the tuner | Expected. Enter Tellyard's address by hand, such as `192.168.1.10:5004`. |
+| Plex or Jellyfin cannot connect to the address, or adding the tuner times out | Open `http://192.168.1.10:5004/discover.json` in a browser on another device, with Tellyard's address. If nothing answers, a firewall on the machine that runs Tellyard may block port 5004. Allow the port. |
 | A channel plays in Plex Web but not in the iPhone, iPad or Apple TV app ("Can't Reach Server") | Turn on **Force Direct Play** in the app, under **Settings > Video & Audio**. See [Plex apps](plex.md#plex-apps). |
 | The guide still shows a removed channel, or misses a new one | In Plex, **Settings > Live TV & DVR**, open the DVR, and choose **Refresh Guide**. |
 | A show's detail page is empty in the iPhone, iPad or Apple TV app | A Plex app problem with XMLTV guides. Plex Web shows the details. |

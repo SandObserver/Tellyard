@@ -64,6 +64,11 @@ services:
       - ./data:/data
     ports:
       - "5004:5004"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 ```
 
 `./data` is where Tellyard caches the guide, the guide sources and the yt-dlp files between restarts.
@@ -82,6 +87,16 @@ docker compose up -d
 
 Tellyard runs as user 1000 and writes only to `./data` and `/tmp`. To run it as another user, set `user:` in the compose file, or `--user` with `docker run`, and give that user write access to `./data`.
 
+On Windows or macOS with Docker Desktop, `sudo chown` does not apply. Keep the data in a Docker volume instead. In
+`compose.yml`, change `./data:/data` to `tellyard-data:/data`, and add this at the end of the file:
+
+```yaml
+volumes:
+  tellyard-data:
+```
+
+Then run only `docker compose up -d`.
+
 <details>
 <summary>Without Compose</summary>
 
@@ -92,6 +107,7 @@ docker run -d --name tellyard --restart unless-stopped \
   --security-opt no-new-privileges:true --memory 512m \
   -e TZ=America/New_York -e TUNERS=4 -e MIN_HEIGHT=off \
   -v ./config:/config:ro -v ./data:/data -p 5004:5004 \
+  --log-opt max-size=10m --log-opt max-file=3 \
   ghcr.io/sandobserver/tellyard:latest
 ```
 
@@ -108,11 +124,12 @@ channel that fails before adding Tellyard to Plex.
 
 ### 5. Add it to your media server
 
-Tellyard does not announce itself on the network, so enter its address by hand: your server's
-address with port 5004, for example `192.168.1.10:5004`. Its guide is
+Tellyard does not announce itself on the network, so enter its address by hand: the home network
+address of the machine that runs Tellyard, with port 5004, for example `192.168.1.10:5004`. On most
+Linux systems, `hostname -I` lists it, usually first. Its guide is
 `http://192.168.1.10:5004/guide.xml`.
 
-- **Plex:** **Settings > Live TV & DVR > Set up Plex DVR**. Enter the address, then choose
+- **Plex:** **Settings > Live TV & DVR > Set Up Plex Tuner**. Enter the address, then choose
   **Have an XMLTV guide on your server? Click here to use it** and enter the guide address. On an
   iPhone, iPad or Apple TV, turn on **Force Direct Play** in the Plex app. See [Plex](docs/plex.md).
 - **Jellyfin:** In the admin dashboard, open **Live TV**. Add a tuner device of type **HD Homerun** with
