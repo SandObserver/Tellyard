@@ -34,6 +34,7 @@ from tellyard.net import (
 from tellyard.settings import Settings
 
 log = logging.getLogger(__name__)
+retry_log = log.getChild("retry")
 # Also matches JSON with escaped slashes. Must stay linear: pages are untrusted and up to 4 MB.
 PAGE_URL = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>]+")
 YTDLP_TIMEOUT = 60.0
@@ -372,7 +373,7 @@ class Resolver:
             except FetchError as error:
                 if attempt == FETCH_ATTEMPTS or _lasting(error):
                     raise ResolveError(f"could not load the playlist: {error}") from error
-                log.info(
+                retry_log.info(
                     "playlist request failed, retrying", extra={**fields, "attempt": attempt, "reason": str(error)}
                 )
         raise AssertionError("unreachable")

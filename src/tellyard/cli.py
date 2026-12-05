@@ -15,7 +15,7 @@ from tellyard import __version__, channels, check, health, logfmt
 from tellyard.channels import ChannelError, HlsSource, Lineup, LiveSource, PageSource
 from tellyard.guide import Guide, build
 from tellyard.relay import Relay
-from tellyard.resolve import Resolver
+from tellyard.resolve import Resolver, retry_log
 from tellyard.server import App, Server
 from tellyard.settings import LogLevel, Settings, SettingsError
 from tellyard.store import ChannelStore
@@ -48,8 +48,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except SettingsError as error:
         print(f"tellyard: {error}", file=sys.stderr)
         return 2
+    logfmt.setup(settings.log_level)
     quiet = args.command == "check" and settings.log_level == LogLevel.INFO
-    logfmt.setup(LogLevel.WARNING if quiet else settings.log_level)
+    retry_log.setLevel(logging.WARNING if quiet else logging.NOTSET)
     if args.command == "health":
         return health.probe(settings.port)
     if args.command == "serve":
