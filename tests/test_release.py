@@ -1,4 +1,5 @@
 import importlib.util
+import re
 import sys
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
@@ -101,6 +102,23 @@ def test_refuses_an_empty_release() -> None:
     empty = "# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-10-11\n\nFirst.\n"
     with pytest.raises(ValueError, match="nothing to release"):
         release.date_changelog(empty, "0.1.1", "2026-10-20", None)
+
+
+@pytest.mark.parametrize(
+    ("unreleased", "message"),
+    [
+        ("- Fix a thing.\n\n### Fixed\n\n- Fix another.\n", "line outside a ### section: '- Fix a thing.'"),
+        ("### Fixed\n\n### Added\n\n- Add.\n", "empty section: Fixed"),
+    ],
+)
+def test_refuses_entries_it_would_drop(tmp_path: Path, unreleased: str, message: str) -> None:
+    changelog = f"# Changelog\n\n## [Unreleased]\n\n{unreleased}\n## [0.1.0] - 2026-10-11\n"
+    (tmp_path / "pyproject.toml").write_text('version = "0.1.0"\n', encoding="utf-8")
+    (tmp_path / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
+    with pytest.raises(ValueError, match=re.escape(message)):
+        release.prepare(tmp_path, None, "2026-10-20")
+    assert (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8") == changelog
+    assert (tmp_path / "pyproject.toml").read_text(encoding="utf-8") == 'version = "0.1.0"\n'
 
 
 def test_prepare_writes_both_files(tmp_path: Path) -> None:
