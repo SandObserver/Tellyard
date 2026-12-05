@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-05
+
 ### Changed
 
 - Show each channel's source as `live`, `hls` or `page` in `tellyard validate`, the keys used in `channels.toml`.
