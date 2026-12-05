@@ -12,15 +12,17 @@ from pathlib import Path
 from types import FrameType
 
 from tellyard import __version__, channels, check, health, logfmt
-from tellyard.channels import ChannelError, Lineup
+from tellyard.channels import ChannelError, HlsSource, Lineup, LiveSource, PageSource
 from tellyard.guide import Guide, build
 from tellyard.relay import Relay
 from tellyard.resolve import Resolver
 from tellyard.server import App, Server
-from tellyard.settings import Settings, SettingsError
+from tellyard.settings import LogLevel, Settings, SettingsError
 from tellyard.store import ChannelStore
 
 log = logging.getLogger("tellyard")
+
+SOURCE_KEYS = {LiveSource: "live", HlsSource: "hls", PageSource: "page"}
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -46,7 +48,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     except SettingsError as error:
         print(f"tellyard: {error}", file=sys.stderr)
         return 2
-    logfmt.setup(settings.log_level)
+    quiet = args.command == "check" and settings.log_level == LogLevel.INFO
+    logfmt.setup(LogLevel.WARNING if quiet else settings.log_level)
     if args.command == "health":
         return health.probe(settings.port)
     if args.command == "serve":
@@ -59,7 +62,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "validate":
         for channel in lineup.channels:
             guide = f"xmltv {channel.xmltv.channel_id}" if channel.xmltv else "placeholder"
-            print(f"{channel.number:>7}  {channel.name}  ({type(channel.source).__name__}, guide: {guide})")
+            print(f"{channel.number:>7}  {channel.name}  ({SOURCE_KEYS[type(channel.source)]}, guide: {guide})")
         print(f"{len(lineup.channels)} channels are valid")
         return 0
     if args.command == "check":

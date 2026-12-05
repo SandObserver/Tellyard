@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Show each channel's source as `live`, `hls` or `page` in `tellyard validate`, the keys used in `channels.toml`.
+- Hide routine retry lines from `tellyard check` output. Set `LOG_LEVEL=debug` to see them.
+
 ## [0.2.5] - 2026-11-28
 
 ### Changed

@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import threading
 import xml.etree.ElementTree as ET
@@ -44,7 +45,7 @@ def environment(monkeypatch: pytest.MonkeyPatch, channels_file: Path, tmp_path: 
 def test_validate_lists_channels(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["validate"]) == 0
     out = capsys.readouterr().out
-    assert "101  News One  (LiveSource, guide: placeholder)" in out
+    assert "101  News One  (live, guide: placeholder)" in out
     assert out.strip().endswith("2 channels are valid")
 
 
@@ -158,6 +159,20 @@ def test_check_command(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFi
     assert cli.main(["check", "201"]) == 0
     assert "1 of 1 channels passed" in capsys.readouterr().out
     assert cli.main(["check", "555"]) == 2
+
+
+@pytest.mark.parametrize(("level", "shown"), [("", False), ("debug", True)])
+def test_check_shows_retries_only_at_debug(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], level: str, shown: bool
+) -> None:
+    def fake_check(chosen: list[object], resolver: object, measure: object, minimum: object) -> list[Result]:
+        logging.getLogger("tellyard.resolve").info("playlist request failed, retrying")
+        return [Result(channel, 1080, None) for channel in chosen]  # type: ignore[arg-type]
+
+    monkeypatch.setattr(check, "check", fake_check)
+    monkeypatch.setenv("LOG_LEVEL", level)
+    assert cli.main(["check", "201"]) == 0
+    assert ("retrying" in capsys.readouterr().err) is shown
 
 
 def test_check_command_fails_on_a_bad_channel(monkeypatch: pytest.MonkeyPatch) -> None:
