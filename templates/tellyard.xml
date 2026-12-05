@@ -13,15 +13,12 @@
   <Overview>A live TV tuner for Plex and Jellyfin that you'll forget is running.[br][br]Tellyard shows up in Plex and Jellyfin as a network tuner. You list your channels in one file. When someone tunes in, Tellyard finds the channel's live stream on YouTube, Twitch, a broadcaster's page or an HLS address and passes it on without re-encoding. When they stop watching, it stops. The guide merges XMLTV schedules with placeholder blocks, so it is never empty.[br][br]Tellyard ships no channels. It starts with an empty line-up: put your channels.toml in /mnt/user/appdata/tellyard/config and it is loaded within a minute. Then add the tuner in Plex at UNRAID-IP:5004 and the guide at http://UNRAID-IP:5004/guide.xml.</Overview>
   <Requires>Plex or Jellyfin, and a channels.toml listing the live streams you may watch. Tellyard ships no channels.</Requires>
   <Changes>
-### 0.2.5 - 2026-11-28
+### 0.2.6 - 2026-12-05
 
 #### Changed
 
-- Remember the stream address of a `live` or `page` channel for up to 10 minutes, so tuning back to it starts faster.
-- Log how long each stream took to start, as `start_s` on `stream started`.
-- Start from the last good channel list when `channels.toml` has a mistake at start, and report the mistake in `/healthz`.
-- Report Tellyard unhealthy while `channels.toml` has a mistake, also when it is edited while running. The previous channels keep playing, and `HEARTBEAT_URL` is not called until the file is fixed.
-- Make `logo` optional. A channel without it has no logo in the guide or the M3U playlist.
+- Show each channel's source as `live`, `hls` or `page` in `tellyard validate`, the keys used in `channels.toml`.
+- Hide routine retry lines from `tellyard check` output. Set `LOG_LEVEL=debug` to see them.
   </Changes>
   <Category>MediaApp:Video MediaServer:Video</Category>
   <TemplateURL>https://raw.githubusercontent.com/SandObserver/Tellyard/main/templates/tellyard.xml</TemplateURL>
