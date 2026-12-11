@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Plays a generated live stream through the image. Needs Docker, and the internet to pull the encoder image.
-# Usage: tests/e2e.sh [IMAGE]
 set -euo pipefail
 
 image=${1:-tellyard:ci}
