@@ -94,7 +94,7 @@ jobs:
           cache-from: type=gha,scope=amd64
           cache-to: type=gha,mode=max,scope=amd64
       - run: docker run --rm tellyard:ci tellyard --version
-      - run: docker run --rm --entrypoint sh tellyard:ci -c "ffmpeg -version | head -1 && deno --version | head -1"
+      - run: docker run --rm --entrypoint sh tellyard:ci -c "ffmpeg -version && deno --version"
       - name: Check the container becomes healthy
         run: |
           mkdir -p config
@@ -157,7 +157,7 @@ jobs:
       - run: docker run --rm --platform linux/arm64 tellyard:arm64 tellyard --version
       - run: >-
           docker run --rm --platform linux/arm64 --entrypoint sh tellyard:arm64 -c
-          "ffmpeg -version | head -1 && deno --version | head -1 && yt-dlp --version"
+          "ffmpeg -version && deno --version && yt-dlp --version"
       - run: >-
           docker run --rm --platform linux/arm64 -e CHANNELS_FILE=/config/channels.example.toml tellyard:arm64
           tellyard validate
