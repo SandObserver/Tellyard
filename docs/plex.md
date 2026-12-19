@@ -19,8 +19,7 @@ Tellyard reloads `channels.toml` on its own, but Plex keeps its own copy of the 
 
 ## Plex apps
 
-- **iPhone, iPad and Apple TV:** turn on **Force Direct Play** under **Settings > Video & Audio**. Without it, these apps ask Plex to convert Live TV, and one tune in two ends in "Can't Reach Server". With it, every channel plays, though one tune in two can take about 20 seconds longer to start.
-- Show detail pages from an XMLTV guide load empty in the same apps. Plex Web shows them.
+- Show detail pages from an XMLTV guide load empty in the iPhone, iPad and Apple TV apps. Plex Web shows them.
 - Plex Web needs no changes.
 
 Watching live TV is free. Recording needs Plex Pass.

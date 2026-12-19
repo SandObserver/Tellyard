@@ -130,8 +130,8 @@ Linux systems, `hostname -I` lists it, usually first. Its guide is
 `http://192.168.1.10:5004/guide.xml`.
 
 - **Plex:** **Settings > Live TV & DVR > Set Up Plex Tuner**. Enter the address, then choose
-  **Have an XMLTV guide on your server? Click here to use it** and enter the guide address. On an
-  iPhone, iPad or Apple TV, turn on **Force Direct Play** in the Plex app. See [Plex](docs/plex.md).
+  **Have an XMLTV guide on your server? Click here to use it** and enter the guide address.
+  See [Plex](docs/plex.md).
 - **Jellyfin:** In the admin dashboard, open **Live TV**. Add a tuner device of type **HD Homerun** with
   the address, then add an **XMLTV** guide provider with the guide address. See [Jellyfin](docs/jellyfin.md).
 
