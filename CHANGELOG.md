@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Update Deno to 2.9.9.
+
 ## [0.2.8] - 2026-12-14
 
 ### Changed
