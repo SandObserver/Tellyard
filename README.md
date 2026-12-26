@@ -213,7 +213,7 @@ Settings for paths and programs inside the container are in [How it works](docs/
 ## Documentation
 
 - [Channels](docs/channels.md): every option, finding sources, guides and logos.
-- [Plex](docs/plex.md): adding Tellyard, refreshing the guide, and settings for the Plex apps.
+- [Plex](docs/plex.md): adding Tellyard, refreshing the guide, and known limits of the Plex apps.
 - [Jellyfin](docs/jellyfin.md): adding Tellyard and refreshing the guide.
 - [How it works](docs/how-it-works.md): tuning, reconnects, the guide and the HTTP endpoints.
 - [Troubleshooting](docs/troubleshooting.md): log messages and what to do.
